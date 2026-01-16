@@ -1,0 +1,367 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="banner">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-white">Natural Herbal Hair Oil</h1>
+            <p class="lead text-white">Experience the power of nature for healthy, strong, and beautiful hair</p>
+            <a href="{% url 'products' %}" class="btn btn-success btn-lg mt-3">Explore Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Why Choose Our Herbal Hair Oil?</h2>
+            <p class="lead">100% Natural • Traditional Recipes • Proven Results</p>
+        </div>
+        <div class="row">
+            {% for benefit in benefits %}
+            <div class="col-md-3 mb-4">
+                <div class="card benefit-card text-center h-100">
+                    <div class="card-body">
+                        <i class="{{ benefit.icon }} fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">{{ benefit.title }}</h5>
+                        <p class="card-text">{{ benefit.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Featured Products</h2>
+            <p class="lead">Our most popular herbal hair care solutions</p>
+        </div>
+<!-- In the Featured Products section -->
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card product-card h-100">
+            <div class="card-body text-center">
+                <!-- Replace this icon -->
+                <!-- <i class="fas fa-oil-can fa-3x text-success mb-3"></i> -->
+                
+                <!-- With product image -->
+                {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-thumbnail mb-3" style="height: 80px; object-fit: contain;">
+                {% else %}
+                <i class="fas fa-oil-can fa-3x text-success mb-3"></i>
+                {% endif %}
+                
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+                <h6 class="text-success">₹{{ product.price }}</h6>
+                <a href="{% url 'book_now' product.id %}" class="btn btn-outline-success">Book Now</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+        <div class="text-center mt-4">
+            <a href="{% url 'products' %}" class="btn btn-success">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Carousel Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>What Our Customers Say</h2>
+            <p class="lead">Real stories from real people who transformed their hair</p>
+        </div>
+        
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                {% for testimonial in testimonials %}
+                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="{{ forloop.counter0 }}" 
+                        class="{% if forloop.first %}active{% endif %}" aria-current="{% if forloop.first %}true{% endif %}" 
+                        aria-label="Slide {{ forloop.counter }}"></button>
+                {% endfor %}
+            </div>
+            
+            <!-- Carousel items -->
+            <div class="carousel-inner">
+                {% for testimonial in testimonials %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card text-center p-4">
+                                <!-- Stars Rating -->
+                                <div class="mb-3">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= testimonial.rating %}
+                                            <i class="fas fa-star text-warning"></i>
+                                        {% else %}
+                                            <i class="far fa-star text-warning"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                
+                                <!-- Testimonial Text -->
+                                <p class="testimonial-text fs-5 fst-italic mb-4">
+                                    "{{ testimonial.text }}"
+                                </p>
+                                
+                                <!-- Customer Info -->
+                                <div class="customer-info">
+                                    <h5 class="mb-1">{{ testimonial.customer_name }}</h5>
+                                    <p class="text-muted mb-0">{{ testimonial.location }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        
+        <!-- Additional testimonials grid (for smaller screens) -->
+        <div class="row mt-5 d-lg-none">
+            {% for testimonial in testimonials %}
+            <div class="col-md-6 mb-4">
+                <div class="card testimonial-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= testimonial.rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-warning"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="card-text fst-italic">"{{ testimonial.text|truncatewords:30 }}"</p>
+                        <h6 class="card-title mb-1">{{ testimonial.customer_name }}</h6>
+                        <small class="text-muted">{{ testimonial.location }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+<!-- In the featured products section -->
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card product-card h-100">
+            <div class="card-body text-center">
+                {% if product.image_url %}
+                <a href="{% url 'product_detail' product.id %}">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-thumbnail mb-3" style="height: 80px; object-fit: contain;">
+                </a>
+                {% else %}
+                <i class="fas fa-oil-can fa-3x text-success mb-3"></i>
+                {% endif %}
+                
+                <h5 class="card-title">
+                    <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+                        {{ product.name }}
+                    </a>
+                </h5>
+                
+                <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+                <h6 class="text-success">₹{{ product.price }}</h6>
+                
+                <div class="d-grid gap-2">
+                    <a href="{% url 'book_now' product.id %}" class="btn btn-outline-success">Book Now</a>
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+
+<!-- Join Community Section -->
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-3">Join Our Community</h2>
+        <p class="lead mb-4">Create an account to get personalized hair care advice and exclusive offers</p>
+        <a href="{% url 'signup' %}" class="btn btn-success btn-lg">
+            <i class="fas fa-user-plus me-2"></i>Sign Up Free
+        </a>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-success text-white">
+    <div class="container text-center">
+        <h2>Ready for Healthy Hair?</h2>
+        <p class="lead">Book your consultation and get personalized hair care advice</p>
+        <a href="#" class="btn btn-light btn-lg">Book Free Consultation</a>
+    </div>
+</section>
+
+<style>
+/* Hero Section Styles */
+.hero-section {
+    /* background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); */
+    background: linear-gradient(rgba(209, 207, 207, 0.7), rgba(0, 0, 0, 0.7)), url("{% static 'images/dat.jpg' %}"); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 120px 0;
+}
+
+.banner {
+    padding: 60px 0;
+}
+
+/* Benefit Cards */
+.benefit-card {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-radius: 15px;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-radius: 15px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Testimonial Styles */
+.testimonial-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-text {
+    line-height: 1.8;
+    color: #555;
+}
+
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #28a745;
+    border: 2px solid transparent;
+}
+
+.carousel-indicators .active {
+    background-color: #1e7e34;
+    border-color: #28a745;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: #28a745;
+    border-radius: 50%;
+    padding: 15px;
+    background-size: 60%;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 80px 0;
+        background-attachment: scroll;
+    }
+    
+    .banner {
+        padding: 40px 0;
+    }
+    
+    .testimonial-text {
+        font-size: 1rem !important;
+    }
+    
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 15%;
+    }
+}
+
+/* Button hover effects */
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-outline-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.2);
+}
+
+/* Card animations */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+</style>
+
+<script>
+// Auto-rotate carousel and pause on hover
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.getElementById('testimonialCarousel');
+    if (carousel) {
+        const carouselInstance = new bootstrap.Carousel(carousel, {
+            interval: 5000, // Rotate every 5 seconds
+            pause: 'hover', // Pause on hover
+            wrap: true // Continuous rotation
+        });
+    }
+});
+</script>
+{% endblock %}

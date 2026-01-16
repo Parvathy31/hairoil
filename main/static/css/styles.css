@@ -1,0 +1,24 @@
+.banner {
+    background: url("../images/dat.jpg") no-repeat center center/cover;
+    background-color: transparent;   /* Removes the grey background */
+    height: 600px;                   /* Adjust as you want */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);  /* Optional: subtle overlay for readability */
+    z-index: 0;
+}
+
+.banner .container {
+    position: relative;
+    z-index: 1;
+}

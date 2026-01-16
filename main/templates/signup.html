@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h3 class="mb-0">
+                        <i class="fas fa-user-plus me-2"></i>Create Your Account
+                    </h3>
+                    <p class="mb-0 mt-2">Join thousands of satisfied customers</p>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Benefits of Registering -->
+                    <div class="alert alert-info border-0 mb-4">
+                        <h6 class="alert-heading">
+                            <i class="fas fa-star me-2"></i>Why Register?
+                        </h6>
+                        <ul class="mb-0 ps-3">
+                            <li>Quick and easy booking</li>
+                            <li>Track your orders</li>
+                            <li>Personalized recommendations</li>
+                            <li>Exclusive offers and discounts</li>
+                        </ul>
+                    </div>
+
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="first_name" class="form-label">
+                                    <i class="fas fa-user me-1"></i>First Name *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="first_name" 
+                                       name="first_name" value="{{ first_name }}" required 
+                                       placeholder="Enter your first name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="last_name" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control form-control-lg" id="last_name" 
+                                       name="last_name" value="{{ last_name }}" required 
+                                       placeholder="Enter your last name">
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-1"></i>Email Address *
+                            </label>
+                            <input type="email" class="form-control form-control-lg" id="email" 
+                                   name="email" value="{{ email }}" required 
+                                   placeholder="your.email@example.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">
+                                <i class="fas fa-phone me-1"></i>Phone Number
+                            </label>
+                            <input type="tel" class="form-control form-control-lg" id="phone" 
+                                   name="phone" value="{{ phone }}" 
+                                   placeholder="(+91)">
+                        </div>
+
+                        <div class="form-group">
+    <label class="form-label" for="register-gender">Gender</label>
+    <select class="form-select" id="register-gender" name="gender">
+        <option value="" disabled {% if not gender %}selected{% endif %}>Select your gender</option>
+        <option value="male" {% if gender == 'male' %}selected{% endif %}>Male</option>
+        <option value="female" {% if gender == 'female' %}selected{% endif %}>Female</option>
+        <option value="other" {% if gender == 'other' %}selected{% endif %}>Other</option>
+        <option value="prefer-not-to-say" {% if gender == 'prefer-not-to-say' %}selected{% endif %}>Prefer not to say</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label for="age" class="form-label">Age</label>
+    <input type="number" class="form-control form-control-lg" id="age" 
+           name="age" value="{{ age }}" 
+           placeholder="Age" min="1" max="120">
+</div>
+
+                        <!-- Account Information -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user-circle me-1"></i>Username *
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="username" 
+                                   name="username" value="{{ username }}" required 
+                                   placeholder="Choose a username">
+                            <div class="form-text">This will be your unique identifier</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password1" class="form-label">
+                                    <i class="fas fa-lock me-1"></i>Password *
+                                </label>
+                                <input type="password" class="form-control form-control-lg" id="password1" 
+                                       name="password1" required placeholder="Create a password">
+                                <div class="form-text">Minimum 8 characters</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="password2" class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control form-control-lg" id="password2" 
+                                       name="password2" required placeholder="Confirm your password">
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="text-success">Terms of Service</a> 
+                                    and <a href="#" class="text-success">Privacy Policy</a>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-success btn-lg py-3">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="text-center mb-3">
+                            <hr>
+                            <span class="bg-white px-3 text-muted">or</span>
+                        </div>
+
+                        <!-- Social Login (Optional) -->
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-lg">
+                                <i class="fab fa-google me-2"></i>Sign up with Google
+                            </button>
+                            <button type="button" class="btn btn-outline-dark btn-lg">
+                                <i class="fab fa-facebook me-2"></i>Sign up with Facebook
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3">
+                    <p class="mb-0">
+                        Already have an account? 
+                        <a href="{% url 'login' %}" class="text-success fw-bold">Sign In</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Additional Benefits -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card border-success">
+                        <div class="card-body text-center">
+                            <h5 class="text-success mb-3">
+                                <i class="fas fa-gift me-2"></i>New Member Benefits
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <i class="fas fa-tag fa-2x text-success mb-2"></i>
+                                    <h6>10% Off First Order</h6>
+                                    <small class="text-muted">On your first purchase</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <i class="fas fa-shipping-fast fa-2x text-success mb-2"></i>
+                                    <h6>Free Shipping</h6>
+                                    <small class="text-muted">On orders over $50</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <i class="fas fa-headset fa-2x text-success mb-2"></i>
+                                    <h6>Priority Support</h6>
+                                    <small class="text-muted">Dedicated customer care</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border-radius: 15px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+    border: none;
+    border-radius: 10px;
+}
+
+/* Password strength indicator */
+.password-strength {
+    height: 5px;
+    border-radius: 5px;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+}
+
+.strength-weak { background-color: #dc3545; width: 25%; }
+.strength-fair { background-color: #fd7e14; width: 50%; }
+.strength-good { background-color: #ffc107; width: 75%; }
+.strength-strong { background-color: #28a745; width: 100%; }
+</style>
+
+<script>
+// Simple password strength indicator
+document.addEventListener('DOMContentLoaded', function() {
+    const password1 = document.getElementById('password1');
+    const password2 = document.getElementById('password2');
+    
+    // Create password strength indicator
+    const strengthIndicator = document.createElement('div');
+    strengthIndicator.className = 'password-strength';
+    password1.parentNode.appendChild(strengthIndicator);
+    
+    password1.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        
+        if (password.length >= 8) strength++;
+        if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+        if (password.match(/\d/)) strength++;
+        if (password.match(/[^a-zA-Z\d]/)) strength++;
+        
+        strengthIndicator.className = 'password-strength ';
+        if (strength === 0) {
+            strengthIndicator.className += 'strength-weak';
+        } else if (strength === 1) {
+            strengthIndicator.className += 'strength-weak';
+        } else if (strength === 2) {
+            strengthIndicator.className += 'strength-fair';
+        } else if (strength === 3) {
+            strengthIndicator.className += 'strength-good';
+        } else {
+            strengthIndicator.className += 'strength-strong';
+        }
+    });
+    
+    // Password confirmation check
+    password2.addEventListener('input', function() {
+        if (password1.value !== password2.value) {
+            password2.style.borderColor = '#dc3545';
+        } else {
+            password2.style.borderColor = '#28a745';
+        }
+    });
+});
+</script>
+{% endblock %}

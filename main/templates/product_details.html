@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} - Details</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .product-img { width: 100%; max-width: 450px; border-radius: 10px; }
+        .details-box { padding: 20px; }
+        .title { font-size: 28px; font-weight: bold; }
+        .price { font-size: 22px; color: green; margin: 10px 0; }
+        .section-title { font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<!-- Add this at the top of your product_details.html for debugging -->
+<div class="alert alert-info">
+    <h6>Debug Info:</h6>
+    <p>Product: {{ product.name }}</p>
+    <p>Product ID: {{ product.id }}</p>
+    <!-- <p>Has Image: {% if product.image_url %}Yes{% else %}No{% endif %}</p>
+    <p>Has Benefits: {% if product.benefits %}Yes{% else %}No{% endif %}</p> -->
+</div>
+
+
+
+<div class="container">
+    <h2 class="title">{{ product.name }}</h2>
+
+     <img src="{{ product.image_url }}" class="product-img"> 
+
+    <p class="price">₹ {{ product.price }}</p>
+    
+    <div class="details-box">
+        <p><strong>Description:</strong> {{ product.description }}</p>
+
+        {% if product.ingredients %}
+        <p><strong>Ingredients:</strong> {{ product.ingredients }}</p>
+        {% endif %}
+
+        {% if product.benefits %}
+        <p><strong>Benefits:</strong> {{ product.benefits }}</p>
+        {% endif %}
+
+        <p><strong>Category:</strong> {{ product.category }}</p>
+
+
+        <!-- <p><strong>Stock:</strong> {{ product.stock_quantity }}</p> -->
+
+        <!-- <p><strong>Available:</strong> 
+            {% if product.is_available %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </p> -->
+    </div>
+
+    <a href="{% url 'products' %}">⬅ Back to Products</a>
+</div>
+
+</body>
+</html>

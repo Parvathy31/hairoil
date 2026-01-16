@@ -1,0 +1,438 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Add New Product</h1>
+            <p class="text-muted">Add a new herbal hair care product to your inventory</p>
+        </div>
+        <div>
+            <a href="{% url 'product_management' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Products
+            </a>
+        </div>
+    </div>
+
+    <!-- Messages Display -->
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Product Information</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" id="productForm">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3"><i class="fas fa-info-circle me-2"></i>Basic Information</h6>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Product Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required 
+                                       placeholder="Enter product name" value="{{ request.POST.name }}">
+                                <div class="form-text">Choose a descriptive name for your product</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="category" class="form-label">Category *</label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="hair_oil" {% if request.POST.category == 'hair_oil' %}selected{% endif %}>Hair Oil</option>
+                                    <option value="shampoo" {% if request.POST.category == 'shampoo' %}selected{% endif %}>Shampoo</option>
+                                    <option value="conditioner" {% if request.POST.category == 'conditioner' %}selected{% endif %}>Conditioner</option>
+                                    <option value="treatment" {% if request.POST.category == 'treatment' %}selected{% endif %}>Hair Treatment</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="description" class="form-label">Description *</label>
+                                <textarea class="form-control" id="description" name="description" rows="4" required 
+                                          placeholder="Describe the product features and benefits">{{ request.POST.description }}</textarea>
+                                <div class="form-text">Detailed description helps customers understand your product</div>
+                            </div>
+                        </div>
+
+                        <!-- Pricing & Inventory -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3"><i class="fas fa-tag me-2"></i>Pricing & Inventory</h6>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label">Price (₹) *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" id="price" name="price" 
+                                           step="0.01" min="0" required placeholder="0.00" value="{{ request.POST.price }}">
+                                </div>
+                                <div class="form-text">Set the selling price</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="stock_quantity" class="form-label">Stock Quantity *</label>
+                                <input type="number" class="form-control" id="stock_quantity" name="stock_quantity" 
+                                       min="0" required value="{{ request.POST.stock_quantity|default:'0' }}">
+                                <div class="form-text">Current available stock</div>
+                            </div>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3"><i class="fas fa-list-alt me-2"></i>Product Details</h6>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="ingredients" class="form-label">Ingredients *</label>
+                                <textarea class="form-control" id="ingredients" name="ingredients" rows="3" required 
+                                          placeholder="List the main ingredients, separated by commas">{{ request.POST.ingredients }}</textarea>
+                                <div class="form-text">Example: Amla, Bhringraj, Coconut Oil, Almond Oil</div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="benefits" class="form-label">Benefits *</label>
+                                <textarea class="form-control" id="benefits" name="benefits" rows="3" required 
+                                          placeholder="List the key benefits, separated by commas">{{ request.POST.benefits }}</textarea>
+                                <div class="form-text">Example: Promotes hair growth, Reduces hair fall, Adds shine</div>
+                            </div>
+                        </div>
+
+                        <!-- Image -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3"><i class="fas fa-image me-2"></i>Product Image</h6>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="image_url" class="form-label">Image URL</label>
+                                <input type="url" class="form-control" id="image_url" name="image_url" 
+                                       placeholder="https://example.com/image.jpg" value="{{ request.POST.image_url }}">
+                                <div class="form-text">Optional: Provide a URL for the product image</div>
+                            </div>
+                            <div class="col-12">
+                                <div class="image-preview mb-3 text-center">
+                                    <div id="imagePreview" class="border rounded p-4 bg-light" style="display: none;">
+                                        <img id="previewImage" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                                        <p class="mt-2 mb-0 text-muted">Image Preview</p>
+                                    </div>
+                                    <div id="noImage" class="text-muted">
+                                        <i class="fas fa-image fa-3x mb-2"></i>
+                                        <p>No image preview available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <a href="{% url 'product_management' %}" class="btn btn-secondary">Cancel</a>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-save me-2"></i>Add Product
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Help -->
+        <div class="col-lg-4">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Tips & Guidelines</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="text-info">Product Name</h6>
+                        <small class="text-muted">Use descriptive names that include key benefits</small>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-info">Description</h6>
+                        <small class="text-muted">Highlight unique features and Ayurvedic benefits</small>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-info">Ingredients</h6>
+                        <small class="text-muted">List all natural ingredients to build trust</small>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-info">Benefits</h6>
+                        <small class="text-muted">Focus on customer pain points and solutions</small>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-info">Pricing</h6>
+                        <small class="text-muted">Consider market rates and product quality</small>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-info">Stock Management</h6>
+                        <small class="text-muted">Keep track of inventory to avoid stockouts</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Quick Stats</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Total Products:</span>
+                        <strong>{{ total_products|default:"0" }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Available:</span>
+                        <strong>{{ available_products|default:"0" }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Out of Stock:</span>
+                        <strong>{{ out_of_stock|default:"0" }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Validation Help -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Required Fields</h6>
+                </div>
+                <div class="card-body">
+                    <small class="text-muted">
+                        <i class="fas fa-asterisk text-danger me-1"></i>Fields marked with asterisk (*) are required.<br><br>
+                        Make sure to provide complete and accurate information for better customer experience.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 10px 20px;
+}
+
+.image-preview {
+    min-height: 150px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.image-preview:hover {
+    border-color: #4e73df;
+}
+
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: #dc3545;
+}
+
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Image preview functionality
+    const imageUrlInput = document.getElementById('image_url');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImage = document.getElementById('previewImage');
+    const noImage = document.getElementById('noImage');
+
+    function updateImagePreview() {
+        const url = imageUrlInput.value.trim();
+        
+        if (url) {
+            previewImage.src = url;
+            imagePreview.style.display = 'block';
+            noImage.style.display = 'none';
+            
+            // Check if image loads successfully
+            previewImage.onload = function() {
+                console.log('Image loaded successfully');
+            };
+            
+            previewImage.onerror = function() {
+                console.log('Error loading image');
+                imagePreview.style.display = 'none';
+                noImage.style.display = 'block';
+                noImage.innerHTML = '<i class="fas fa-exclamation-triangle fa-2x mb-2 text-warning"></i><p class="text-warning">Unable to load image from URL</p>';
+            };
+        } else {
+            imagePreview.style.display = 'none';
+            noImage.style.display = 'block';
+            noImage.innerHTML = '<i class="fas fa-image fa-3x mb-2 text-muted"></i><p class="text-muted">No image preview available</p>';
+        }
+    }
+
+    // Initialize image preview with existing value
+    if (imageUrlInput.value) {
+        updateImagePreview();
+    }
+
+    imageUrlInput.addEventListener('input', updateImagePreview);
+
+    // Form validation
+    const form = document.getElementById('productForm');
+    
+    function validateField(field) {
+        const value = field.value.trim();
+        const isValid = field.hasAttribute('required') ? value !== '' : true;
+        
+        if (!isValid) {
+            field.classList.add('is-invalid');
+            // Create or update feedback message
+            let feedback = field.parentNode.querySelector('.invalid-feedback');
+            if (!feedback) {
+                feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                field.parentNode.appendChild(feedback);
+            }
+            feedback.textContent = 'This field is required.';
+        } else {
+            field.classList.remove('is-invalid');
+            const feedback = field.parentNode.querySelector('.invalid-feedback');
+            if (feedback) {
+                feedback.remove();
+            }
+        }
+        
+        return isValid;
+    }
+
+    // Real-time validation
+    const requiredFields = form.querySelectorAll('[required]');
+    requiredFields.forEach(field => {
+        field.addEventListener('blur', function() {
+            validateField(this);
+        });
+        
+        field.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateField(this);
+            }
+        });
+    });
+
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+            if (!validateField(field)) {
+                isValid = false;
+            }
+        });
+
+        if (!isValid) {
+            e.preventDefault();
+            // Scroll to first error
+            const firstError = form.querySelector('.is-invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }
+        }
+    });
+
+    // Price validation - ensure it's positive
+    const priceInput = document.getElementById('price');
+    priceInput.addEventListener('blur', function() {
+        const value = parseFloat(this.value);
+        if (value < 0) {
+            this.classList.add('is-invalid');
+            let feedback = this.parentNode.querySelector('.invalid-feedback');
+            if (!feedback) {
+                feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                this.parentNode.appendChild(feedback);
+            }
+            feedback.textContent = 'Price cannot be negative.';
+        }
+    });
+
+    // Stock quantity validation
+    const stockInput = document.getElementById('stock_quantity');
+    stockInput.addEventListener('blur', function() {
+        const value = parseInt(this.value);
+        if (value < 0) {
+            this.classList.add('is-invalid');
+            let feedback = this.parentNode.querySelector('.invalid-feedback');
+            if (!feedback) {
+                feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                this.parentNode.appendChild(feedback);
+            }
+            feedback.textContent = 'Stock quantity cannot be negative.';
+        }
+    });
+
+    // Auto-fill sample data for testing (remove in production)
+    function fillSampleData() {
+        if (window.location.href.includes('debug')) {
+            document.getElementById('name').value = 'Herbal Hair Growth Oil';
+            document.getElementById('description').value = 'A powerful Ayurvedic hair oil that promotes hair growth and reduces hair fall. Made with 100% natural ingredients.';
+            document.getElementById('ingredients').value = 'Amla, Bhringraj, Coconut Oil, Almond Oil, Brahmi, Neem';
+            document.getElementById('benefits').value = 'Promotes hair growth, Reduces hair fall, Strengthens roots, Adds natural shine';
+            document.getElementById('price').value = '499.00';
+            document.getElementById('stock_quantity').value = '50';
+            document.getElementById('category').value = 'hair_oil';
+            document.getElementById('image_url').value = 'https://via.placeholder.com/400x400/4e73df/ffffff?text=Hair+Oil';
+            updateImagePreview();
+        }
+    }
+
+    // Uncomment the line below to enable sample data filling for testing
+    // fillSampleData();
+});
+</script>
+{% endblock %}

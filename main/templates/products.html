@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-success">Our Herbal Hair Care Products</h1>
+        <p class="lead">100% Natural • Ayurvedic Formulations • Proven Results</p>
+        <div class="row justify-content-center mt-4">
+            <div class="col-lg-8">
+                <p class="text-muted">Discover our range of carefully crafted herbal hair oils, each designed to address specific hair concerns using ancient Ayurvedic wisdom combined with modern research.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Summary -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-success">
+                <div class="card-body text-center">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <i class="fas fa-leaf fa-2x text-success mb-2"></i>
+                            <h6>100% Natural</h6>
+                            <small class="text-muted">No chemicals or preservatives</small>
+                        </div>
+                        <div class="col-md-3">
+                            <i class="fas fa-history fa-2x text-success mb-2"></i>
+                            <h6>Traditional Recipes</h6>
+                            <small class="text-muted">Ancient Ayurvedic formulations</small>
+                        </div>
+                        <div class="col-md-3">
+                            <i class="fas fa-flask fa-2x text-success mb-2"></i>
+                            <h6>Clinically Tested</h6>
+                            <small class="text-muted">Proven effectiveness</small>
+                        </div>
+                        <div class="col-md-3">
+                            <i class="fas fa-shipping-fast fa-2x text-success mb-2"></i>
+                            <h6>Free Delivery</h6>
+                            <small class="text-muted">On orders above 500</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+<!-- All Products Section -->
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-success">Our Complete Product Range</h2>
+            <span class="badge bg-success fs-6">{{ products.count }} Products</span>
+        </div>
+        <div class="row">
+            {% for product in products %}
+            <div class="col-lg-6 mb-4">
+                <div class="card product-detail-card h-100">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+
+
+
+
+
+
+                                <!-- <div class="product-icon mb-3">
+                                    {% if "growth" in product.name.lower or "classic" in product.name.lower %}
+                                    <i class="fas fa-seedling fa-4x text-success"></i>
+                                    {% elif "dandruff" in product.name.lower or "anti" in product.name.lower %}
+                                    <i class="fas fa-spa fa-4x text-success"></i>
+                                    {% elif "repair" in product.name.lower or "overnight" in product.name.lower %}
+                                    <i class="fas fa-magic fa-4x text-success"></i>
+                                    {% elif "thick" in product.name.lower %}
+                                    <i class="fas fa-layer-group fa-4x text-success"></i>
+                                    {% else %}
+                                    <i class="fas fa-oil-can fa-4x text-success"></i>
+                                    {% endif %}
+                                </div> -->
+
+
+
+
+
+
+                                <div class="product-thumb mb-3">
+                                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="img-fluid rounded shadow-sm" style="max-height: 120px; object-fit: contain;">
+                                </div>
+
+                                <div class="price-tag">
+                                    <h4 class="text-success mb-0">₹{{ product.price }}</h4>
+                                    <small class="text-muted">60ml Bottle</small>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <h4 class="card-title text-success">{{ product.name }}</h4>
+                                <p class="card-text">{{ product.description }}</p>
+                                
+                                <div class="mb-3">
+                                    <h6 class="text-success">Key Benefits:</h6>
+                                    <div class="benefits-list">
+                                        {{ product.benefits }}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <h6 class="text-success">Main Ingredients:</h6>
+                                    <div class="ingredients-preview">
+                                        <p class="text-muted small">
+                                            {{ product.ingredients }}
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                        <a href="{% url 'book_now' product.id %}" class="btn btn-success btn-lg">
+                                            <i class="fas fa-shopping-cart me-2"></i>Order Now
+                                        </a>
+                                        <!-- Fixed the URL name from 'product_details' to 'product_detail' -->
+                                        <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">View Product</a> 
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    No products available at the moment. Please check back later.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+
+
+
+
+
+
+    
+    <!-- Usage Instructions -->
+    <section class="mb-5">
+        <div class="card bg-light border-success">
+            <div class="card-body">
+                <h3 class="text-success text-center mb-4">How to Use Our Herbal Hair Oil</h3>
+                <div class="row">
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="step-icon">
+                            <i class="fas fa-tint fa-2x text-success mb-2"></i>
+                            <h6>Step 1: Apply</h6>
+                            <small>Take small amount and apply on scalp</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="step-icon">
+                            <i class="fas fa-hand-paper fa-2x text-success mb-2"></i>
+                            <h6>Step 2: Massage</h6>
+                            <small>Gently massage for 5-10 minutes</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="step-icon">
+                            <i class="fas fa-clock fa-2x text-success mb-2"></i>
+                            <h6>Step 3: Leave</h6>
+                            <small>Leave for 2-3 hours or overnight</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="step-icon">
+                            <i class="fas fa-shower fa-2x text-success mb-2"></i>
+                            <h6>Step 4: Wash</h6>
+                            <small>Wash with mild herbal shampoo</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Timeline -->
+    <section class="mb-5">
+        <div class="card border-success">
+            <div class="card-body">
+                <h3 class="text-success text-center mb-4">Expected Results Timeline</h3>
+                <div class="row text-center">
+                    <div class="col-md-2 mb-3">
+                        <div class="timeline-point">
+                            <div class="point-circle bg-success text-white">2W</div>
+                            <small>Reduced Hair Fall</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <div class="timeline-point">
+                            <div class="point-circle bg-success text-white">1M</div>
+                            <small>Less Dandruff</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <div class="timeline-point">
+                            <div class="point-circle bg-success text-white">2M</div>
+                            <small>New Hair Growth</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <div class="timeline-point">
+                            <div class="point-circle bg-success text-white">3M</div>
+                            <small>Thicker Hair</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <div class="timeline-point">
+                            <div class="point-circle bg-success text-white">6M</div>
+                            <small>Healthy Scalp</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <div class="timeline-point">
+                            <div class="point-circle bg-success text-white">1Y</div>
+                            <small>Long & Strong Hair</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="text-center py-5 bg-success text-white rounded">
+        <h2 class="mb-3">Ready to Transform Your Hair?</h2>
+        <p class="lead mb-4">Get personalized consultation and find the perfect product for your hair needs</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'book_now' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-calendar-check me-2"></i>Book Free Consultation
+            </a>
+            <a href="{% url 'benefits' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-chart-line me-2"></i>View Benefits
+            </a>
+        </div>
+    </section>
+</div>
+
+<!-- Product Detail Modals -->
+<!-- In the product detail modals -->
+<!-- <div class="col-md-6">
+    <div class="text-center">
+        {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="img-fluid rounded mb-3" style="max-height: 200px; object-fit: contain;">
+        {% else %}
+        {% if "growth" in product.name.lower or "classic" in product.name.lower %}
+        <i class="fas fa-seedling fa-5x text-success mb-3"></i>
+        {% elif "dandruff" in product.name.lower or "anti" in product.name.lower %}
+        <i class="fas fa-spa fa-5x text-success mb-3"></i>
+        {% elif "repair" in product.name.lower or "overnight" in product.name.lower %}
+        <i class="fas fa-magic fa-5x text-success mb-3"></i>
+        {% elif "thick" in product.name.lower %}
+        <i class="fas fa-layer-group fa-5x text-success mb-3"></i>
+        {% else %}
+        <i class="fas fa-oil-can fa-5x text-success mb-3"></i>
+        {% endif %}
+        {% endif %}
+        <h4 class="text-success">${{ product.price }}</h4>
+        <p class="text-muted">60ml Bottle • Lasts 2-3 months</p>
+    </div>
+</div> -->
+
+<style>
+.product-detail-card {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+}
+
+.product-detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-icon {
+    padding: 20px;
+    background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.price-tag {
+    background: #e8f5e8;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px dashed #28a745;
+}
+
+.step-icon {
+    padding: 15px;
+}
+
+.timeline-point .point-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-weight: bold;
+}
+
+.benefits-list {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #28a745;
+}
+
+.ingredients-preview {
+    background: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #e9ecef;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .product-detail-card .row {
+        text-align: center;
+    }
+}
+</style>
+{% endblock %}

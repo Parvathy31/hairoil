@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Benefits of Herbal Hair Oil</h1>
+    
+    <div class="row">
+        {% for benefit in benefits %}
+        <div class="col-md-6 mb-4">
+            <div class="card benefit-card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="{{ benefit.icon }} fa-2x text-success me-3"></i>
+                        <h4 class="card-title mb-0">{{ benefit.title }}</h4>
+                    </div>
+                    <p class="card-text">{{ benefit.description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
